@@ -24,7 +24,7 @@ enable-normalization-opposite-orientation-for-nested-containers = true
 accordion-padding = 30
 
 # Possible values: tiles|accordion
-default-root-container-layout = 'accordion'
+default-root-container-layout = 'tiles'
 
 # Possible values: horizontal|vertical|auto
 # 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
@@ -36,12 +36,13 @@ default-root-container-orientation = 'auto'
 # See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 # Fallback value (if you omit the key): on-focused-monitor-changed = []
-on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+# on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+# on-focus-changed = ['']
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodness#disable-hide-app
-automatically-unhide-macos-hidden-apps = false
+automatically-unhide-macos-hidden-apps = true
 
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -56,12 +57,12 @@ preset = 'qwerty'
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-inner.horizontal = 12
-inner.vertical =   8
-outer.left =       8
-outer.bottom =     8
-outer.top =        8
-outer.right =      8
+inner.horizontal = 16
+inner.vertical =   12
+outer.left =       12
+outer.bottom =     12
+outer.top =        12
+outer.right =      12
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -94,44 +95,42 @@ outer.right =      8
 # '''
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
-cmd-ctrl-comma = 'layout v_accordion'
-cmd-ctrl-period = 'layout h_tiles'
-cmd-ctrl-slash = 'layout v_tiles'
-cmd-shift-space = 'layout horizontal vertical'
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma =  'layout accordion horizontal vertical'
 
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
-cmd-shift-h = 'focus left --boundaries-action wrap-around-the-workspace'
-cmd-shift-j = 'focus down --boundaries-action wrap-around-the-workspace'
-cmd-shift-k = 'focus up --boundaries-action wrap-around-the-workspace'
-cmd-shift-l = 'focus right --boundaries-action wrap-around-the-workspace'
+alt-h = 'focus left --boundaries-action wrap-around-the-workspace'
+alt-j = 'focus down --boundaries-action wrap-around-the-workspace'
+alt-k = 'focus up --boundaries-action wrap-around-the-workspace'
+alt-l = 'focus right --boundaries-action wrap-around-the-workspace'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move
-cmd-ctrl-h = 'move left'
-cmd-ctrl-j = 'move down'
-cmd-ctrl-k = 'move up'
-cmd-ctrl-l = 'move right'
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
 
-cmd-alt-h = ['join-with left', 'mode main']
-cmd-alt-j = ['join-with down', 'mode main']
-cmd-alt-k = ['join-with up', 'mode main']
-cmd-alt-l = ['join-with right', 'mode main']
+ctrl-alt-h = ['join-with left', 'mode main']
+ctrl-alt-j = ['join-with down', 'mode main']
+ctrl-alt-k = ['join-with up', 'mode main']
+ctrl-alt-l = ['join-with right', 'mode main']
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#resize
-cmd-shift-minus = 'resize smart -50'
-cmd-shift-equal = 'resize smart +50'
+alt-i = 'resize smart -50'
+alt-p = 'resize smart +50'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
 alt-1 = 'workspace 1'
 alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
-cmd-rightSquareBracket = 'workspace next --wrap-around'
-cmd-leftSquareBracket = 'workspace prev --wrap-around'
+alt-rightSquareBracket = 'workspace next --wrap-around'
+alt-leftSquareBracket = 'workspace prev --wrap-around'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
-cmd-shift-comma = 'move-node-to-workspace prev'
-cmd-shift-period = 'move-node-to-workspace next'
+# cmd-shift-comma = 'move-node-to-workspace prev'
+# cmd-shift-period = 'move-node-to-workspace next'
 alt-shift-1 = 'move-node-to-workspace 1'
 alt-shift-2 = 'move-node-to-workspace 2'
 alt-shift-3 = 'move-node-to-workspace 3'
@@ -143,13 +142,14 @@ alt-shift-4 = 'move-node-to-workspace 4'
 # alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
-cmd-semicolon = 'mode service'
+alt-semicolon = 'mode service'
 
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
 esc = ['reload-config', 'mode main']
-r = ['flatten-workspace-tree', 'mode main'] # reset layout
+r = 'reload-config'
+# r = ['flatten-workspace-tree', 'mode main'] # reset layout
 f = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
 # backspace = ['close-all-windows-but-current', 'mode main']
 
